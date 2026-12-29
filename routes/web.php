@@ -7,7 +7,9 @@ use App\Http\Controllers\ContractTypeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\PlanningController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\ShiftTemplateController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\UserController;
@@ -45,6 +47,23 @@ Route::middleware(['auth', 'account.active'])->group(function () {
     // Toute page qui lit ou écrit des données d'une entreprise va dans ce groupe.
     Route::middleware('business')->group(function () {
         Route::get('/tableau-de-bord', DashboardController::class)->name('dashboard');
+
+        Route::prefix('planning')->name('planning.')->group(function () {
+            Route::get('/', [PlanningController::class, 'index'])->name('index');
+            Route::get('/dupliquer', [PlanningController::class, 'duplicate'])->name('duplicate');
+            Route::post('/dupliquer', [PlanningController::class, 'copy'])->name('copy');
+
+            Route::prefix('affectations')->name('shifts.')->controller(ShiftController::class)->group(function () {
+                Route::get('/creer', 'create')->name('create');
+                Route::get('/apercu', 'preview')->name('preview');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{shift}', 'show')->name('show');
+                Route::put('/{shift}', 'update')->name('update');
+                Route::post('/{shift}/valider', 'validateShift')->name('validate');
+                Route::post('/{shift}/brouillon', 'revert')->name('revert');
+                Route::post('/{shift}/annuler', 'cancel')->name('cancel');
+            });
+        });
 
         Route::prefix('sites')->name('sites.')->controller(SiteController::class)->group(function () {
             Route::get('/', 'index')->name('index');

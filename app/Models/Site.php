@@ -12,6 +12,10 @@ class Site extends Model
 {
     use BelongsToBusiness, HasFactory;
 
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     protected $fillable = [
         'name',
         'code',

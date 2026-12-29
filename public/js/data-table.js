@@ -21,6 +21,10 @@
     s.addEventListener('change', () => { s.classList.toggle('is-active', !!s.value); change(s.value); });
     return s;
   };
+  // Filtres gardés d'une période à l'autre (data-memoire), le temps de l'onglet.
+  const lire = cle => { try { return JSON.parse(sessionStorage.getItem(cle)) || {}; } catch { return {}; } };
+  const garder = (cle, nom, x) => { if (cle) try { sessionStorage.setItem(cle, JSON.stringify({ ...lire(cle), [nom]: x })); } catch {} };
+  const choisir = (s, x) => { if (x && [...s.options].some(o => o.value === x)) { s.value = x; s.dispatchEvent(new Event('change')); } };
   const creer = table => {
     if (table.dataset.ready) return;
     table.dataset.ready = '1';
@@ -42,14 +46,25 @@
       // les lignes se partagent la hauteur seulement quand la page est pleine
       drawCallback() { const p = this.api().page.info(); table.classList.toggle('is-full', p.end - p.start >= Math.min(p.length < 0 ? p.recordsTotal : p.length, p.recordsTotal)); },
       initComplete() {
-        const api = this.api(), barre = document.createElement('div');
+        const api = this.api(), barre = document.createElement('div'), cle = table.dataset.memoire, memoire = cle ? lire(cle) : {};
         barre.className = 'rh-filters';
         for (const [nom, i] of filtres) {
           const col = api.column(i);
-          const v = th => th.dataset.values ? th.dataset.values.split('|') : [...new Set(col.nodes().toArray().map(valeur))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr'));
-          barre.append(liste(nom, v(col.header()), x => col.search(x, { exact: !!x }).draw()));
+          // data-multiple : la cellule contient plusieurs valeurs, « |Site Nord|Site Sud| »
+          const th = col.header(), multiple = 'multiple' in th.dataset;
+          const v = th.dataset.values ? th.dataset.values.split('|') : [...new Set(col.nodes().toArray().flatMap(td => multiple ? valeur(td).split('|') : [valeur(td)]))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr'));
+          const s = liste(nom, v, x => { garder(cle, nom, x); (multiple ? col.search(x && '|' + x + '|', { smart: false }) : col.search(x, { exact: !!x })).draw(); });
+          barre.append(s);
+          choisir(s, th.dataset.initial ?? memoire[nom]);
         }
-        if (table.matches('.rh-week')) barre.append(liste('Statut', ['Validée', 'Brouillon'], x => { table.dataset.statut = x; }));
+        if (table.matches('.rh-week')) {
+          const s = liste('Statut', ['Validée', 'Brouillon', 'Annulée'], x => { garder(cle, 'Statut', x); table.dataset.statut = x; });
+          barre.append(s); choisir(s, memoire.Statut);
+        }
+        if (cle) {
+          api.on('search', () => garder(cle, 'recherche', api.search()));
+          if (memoire.recherche) api.search(memoire.recherche).draw();
+        }
         api.table().container().querySelector('.dt-search')?.after(barre);
       }
     });

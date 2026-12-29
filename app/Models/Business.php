@@ -12,6 +12,10 @@ class Business extends Model
 {
     use HasFactory;
 
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     protected $fillable = [
         'name',
         'code',

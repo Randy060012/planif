@@ -11,6 +11,10 @@ class ContractType extends Model
 {
     use BelongsToBusiness, HasFactory;
 
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     protected $fillable = [
         'name',
         'weekly_hours',

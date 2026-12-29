@@ -10,6 +10,10 @@ class ShiftTemplate extends Model
 {
     use BelongsToBusiness, HasFactory;
 
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     protected $fillable = [
         'name',
         'starts_at_time',

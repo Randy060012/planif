@@ -6,8 +6,8 @@
 | --- | --- |
 | 1. Socle | Terminée |
 | 2. Référentiels | Terminée |
-| 3. Planning | À faire |
-| 4. Règles métier | À faire |
+| 3. Planning | Terminée |
+| 4. Règles métier | Terminée |
 | 5. Exports et impression | À faire |
 | 6. Tableau de bord et audit | À faire |
 | 7. Import | À faire |
@@ -51,6 +51,23 @@
 - Durée du lien « mot de passe oublié » : la plus courte des entreprises de la personne.
 - Le changement de son propre rôle est refusé, pour qu'un administrateur ne se bloque pas lui-même.
 - CSP : seuls les attributs `style` sont permis en ligne (hauteur des barres et jauges). Aucun script en ligne.
+
+## Phases 3 et 4 : ce qui est fait
+
+- Semaine par employé (table interactive) et mois en calendrier, filtres site, employé, contrat, statut et alerte, gardés d'une période à l'autre.
+- Page d'affectation pleine largeur : modèles, plusieurs jours, durée, total et alertes recalculés par le serveur pendant la saisie.
+- Validation, modification, annulation, retour en brouillon, avec audit avant et après.
+- Copie d'une affectation, d'une journée, d'une semaine d'un site ou de tous : résumé, confirmation, compte rendu des refus.
+- Contrôles bloquants sous verrou de l'employé. Le test de concurrence lance quatre vrais processus : sans les verrous il échoue.
+- Quotas semaine et mois, blocage optionnel, alertes Durée, Repos, Trajet et Pause, limites exactes testées.
+
+## Décisions prises pendant les phases 3 et 4
+
+- Repos : mesuré entre deux affectations qui se suivent et commencent des jours différents ; le badge est sur la seconde.
+- Durée du jour : la somme du jour, avec le badge sur chaque affectation du jour.
+- Conflit après coup : un site ou un employé désactivé ne signale que les affectations à venir. Une affectation en conflit ne peut pas être validée tant qu'elle n'est pas corrigée.
+- Une copie garde l'heure locale (08:00 reste 08:00) même si l'heure change entre les deux dates.
+- Entreprise désactivée : tout le planning est en lecture seule, annulation comprise.
 
 ## Écarts temporaires avec le cahier
 

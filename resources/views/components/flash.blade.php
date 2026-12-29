@@ -10,6 +10,17 @@
 @if (session('error'))
     <div class="rh-alert rh-alert--danger" role="alert"><span aria-hidden="true">✕</span><div>{{ session('error') }}</div></div>
 @endif
+@if (session('report'))
+    <div class="rh-alert rh-alert--{{ session('report')['refused'] ? 'danger' : (session('report')['lines'] ? 'warning' : 'success') }}" role="status">
+        <span aria-hidden="true">{{ session('report')['refused'] ? '✕' : (session('report')['lines'] ? '▲' : '✓') }}</span>
+        <div>
+            {{ session('report')['title'] }}
+            @if (session('report')['lines'])
+                <ul class="app-report">@foreach (session('report')['lines'] as $line)<li>{{ $line }}</li>@endforeach</ul>
+            @endif
+        </div>
+    </div>
+@endif
 @if (session('link'))
     <div class="rh-alert" role="status">
         <span aria-hidden="true">i</span>

@@ -22,7 +22,7 @@
 .app-dropdown { position: relative; }
 .app-dropdown summary { list-style: none; }
 .app-dropdown summary::-webkit-details-marker { display: none; }
-.app-dropdown[open] .rh-menu { position: absolute; z-index: 20; top: 100%; left: 0; max-height: 70vh; overflow-y: auto; border: 1px solid var(--border); }
+.app-dropdown[open] .rh-menu { width: 300px; max-width: 86vw; position: absolute; z-index: 20; top: 100%; left: 0; max-height: 70vh; overflow-y: auto; border: 1px solid var(--border); }
 
 .app-toasts { position: fixed; z-index: 30; top: 16px; right: 16px; max-width: calc(100vw - 32px); }
 .app-toasts:empty { display: none; }
@@ -42,3 +42,41 @@
 .app-guest-form { display: grid; gap: var(--space-6); }
 .rh-login__form a.rh-link { text-decoration: none; }
 @media(max-width:640px){.rh-hours__line b{font-size:0;padding:0}}
+
+/* Planning */
+a.rh-shift { color: var(--text); text-decoration: none; }
+a.rh-add { display: grid; place-items: center; text-decoration: none; }
+.app-cell { display: grid; gap: var(--space-1); }
+.rh-week .is-person a { color: inherit; text-decoration: none; }
+.rh-week .is-person a:hover { text-decoration: underline; }
+.rh-week .rh-shift--cancelled { display: none; }
+.rh-week[data-statut="Annulée"] .rh-shift--cancelled { display: grid; }
+.rh-week[data-statut="Annulée"] .rh-shift:not(.rh-shift--cancelled) { visibility: hidden; }
+.app-toggle { display: inline-flex; padding: 3px; border: 1px solid var(--border-control); border-radius: var(--radius); background: var(--surface); }
+.app-toggle a { padding: 6px var(--space-3); border-radius: 9px; color: var(--text); font: 600 14px/20px var(--font-sans); text-decoration: none; }
+.app-toggle [aria-current] { background: var(--nav-active); color: var(--on-primary); }
+.app-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-4) var(--space-6) 0; }
+.app-tabs a { padding: var(--space-2) var(--space-3); border-radius: var(--radius); color: var(--text); font: 600 14px/20px var(--font-sans); text-decoration: none; }
+.app-tabs [aria-current] { background: var(--info-bg); color: var(--nav-active); }
+.rh-menu a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--text); font: 500 14px/20px var(--font-sans); text-decoration: none; }
+.rh-menu a:hover { background: var(--bg); }
+.app-dropdown[open] .app-menu-right { left: auto; right: 0; }
+.app-report { max-height: 240px; overflow-y: auto; font-weight: 400; }
+.rh-stack > .app-fixed { flex: 0 0 auto; }
+.rh-choices legend { padding: 0 0 4px; }
+.app-month { overflow: hidden; }
+.app-month table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 20px; }
+.app-month th { height: 44px; background: var(--border); font-size: 13px; font-weight: 600; }
+.app-month td { height: 84px; padding: 0; border: 1px solid var(--border); border-width: 1px 1px 0 0; vertical-align: top; }
+.app-month td:last-child { border-right: 0; }
+.app-month td a { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 84px; padding: var(--space-2) var(--space-3); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.app-month td a:hover { background: var(--bg); }
+.app-month i { font-style: normal; }
+.app-month em { position: absolute; top: var(--space-2); right: var(--space-3); color: var(--warning-text); font-style: normal; }
+.app-month .is-out { background: var(--bg); }
+.app-month .is-now b { justify-self: start; align-self: flex-start; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--nav-active); color: var(--on-primary); }
+.app-month .is-selected { box-shadow: inset 0 0 0 2px var(--nav-active); }
+.app-day-list { display: grid; gap: var(--space-3); margin-bottom: 0; padding: 0; list-style: none; }
+@media (max-width: 640px) { .app-month td a { padding: var(--space-1); } .app-month i, .app-month .rh-meta { display: none; } .app-month td, .app-month td a { height: 60px; min-height: 60px; } }
+[hidden] { display: none !important; }
+.app-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--space-4); }
