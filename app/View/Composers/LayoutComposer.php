@@ -60,6 +60,7 @@ class LayoutComposer
             'availableBusinesses' => $this->selector->available($user),
             'menu' => $menu,
             'menuIsOpen' => $this->request->cookie('menu') === 'large',
+            'roleLabel' => $user->is_owner ? 'Propriétaire' : ($this->context->hasBusiness() ? $this->context->roleOf($user)?->label() : null),
             'initials' => collect(preg_split('/\s+/', trim($user->name)))->take(2)->map(fn (string $part) => mb_strtoupper(mb_substr($part, 0, 1)))->join(''),
         ]);
     }

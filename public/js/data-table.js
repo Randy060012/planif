@@ -39,7 +39,7 @@
         // le serveur renvoie des cellules déjà échappées ; l'en-tête fixe leur format
         createdRow: (ligne, donnees, index, cellules) => cellules.forEach((td, i) => {
           const th = table.tHead.rows[0].cells[i];
-          td.classList.toggle('is-num', th.classList.contains('is-num'));
+          for (const classe of ['is-num', 'app-wrap']) td.classList.toggle(classe, th.classList.contains(classe));
           td.dataset.label = th.dataset.label ?? th.textContent.trim();
         })
       } : {}),

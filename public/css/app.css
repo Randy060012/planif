@@ -80,3 +80,13 @@ a.rh-add { display: grid; place-items: center; text-decoration: none; }
 @media (max-width: 640px) { .app-month td a { padding: var(--space-1); } .app-month i, .app-month .rh-meta { display: none; } .app-month td, .app-month td a { height: 60px; min-height: 60px; } }
 [hidden] { display: none !important; }
 .app-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--space-4); }
+.app-choice { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); }
+.app-choice .rh-head { width: 100%; align-items: flex-start; }
+.app-figures { display: grid; grid-template-columns: repeat(4, auto); gap: var(--space-2) var(--space-4); width: 100%; font-size: 13px; line-height: 18px; color: var(--muted); }
+.app-figures > span { display: flex; flex-direction: column; }
+.app-figures b { font-size: 22px; line-height: 30px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app-figures .is-problem b { color: var(--danger-text); }
+@media (max-width: 640px) { .app-figures { grid-template-columns: repeat(2, 1fr); } }
+.rh-list a:not(.rh-link) { color: inherit; }
+.rh-table td.app-wrap, .app-wrap { white-space: normal; min-width: 220px; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .rh-cols .rh-box > .rh-list li { flex: 0 0 auto; flex-wrap: wrap; padding: var(--space-2) 0; } }

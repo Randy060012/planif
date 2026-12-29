@@ -10,7 +10,7 @@
     <x-head :title="$employee->first_name.' '.$employee->last_name" :subtitle="$employee->matricule.' · '.$employee->contractType->name.' · '.$employee->homeSite->name">
         @if (Route::has('reports.pdf'))
             @can('reports.export')
-                <x-link-button :href="route('reports.pdf', ['portee' => 'employe', 'employe' => $employee->id, 'periode' => 'semaine'])" icon="download">Planning en PDF</x-link-button>
+                <x-link-button :href="route('reports.pdf', ['employe' => $employee->id, 'periode' => 'semaine'])" icon="download">Planning en PDF</x-link-button>
             @endcan
         @endif
         @if (Route::has('planning.shifts.create'))

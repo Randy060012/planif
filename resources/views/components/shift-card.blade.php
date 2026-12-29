@@ -1,11 +1,6 @@
 @props(['card', 'withSite' => false])
 @php
     $status = $card->shift->status;
-    [$symbol, $name] = match ($status) {
-        App\Enums\ShiftStatus::Draft => ['○', 'Brouillon'],
-        App\Enums\ShiftStatus::Validated => ['✓', 'Validée'],
-        App\Enums\ShiftStatus::Cancelled => ['—', 'Annulée'],
-    };
 @endphp
 <a href="{{ route('planning.shifts.show', $card->shift) }}" title="{{ $card->details() }}" @class([
     'rh-shift',
@@ -14,7 +9,7 @@
     'rh-shift--conflict' => $card->hasConflict(),
 ])>
     <time datetime="{{ $card->slot->start->toIso8601String() }}">{{ $card->slot->hours() }}@if ($card->slot->endsNextDay()) <small>+1</small>@endif</time>
-    <span><span aria-hidden="true">{{ $symbol }}</span> {{ $name }}</span>
+    <span><span aria-hidden="true">{{ $status->symbol() }}</span> {{ $status->label() }}</span>
     @if ($withSite || $card->isMobile())<span>{{ $card->shift->site->name }}</span>@endif
     @if ($card->isMobile() && ! $card->isCancelled())<x-badge kind="info" symbol="⇄">Mobilité</x-badge>@endif
     <x-issue-badges :issues="$card->issues" />

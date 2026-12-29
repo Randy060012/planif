@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActiveBusinessController;
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\ContractTypeController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PlanningController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\ShiftTemplateController;
@@ -99,6 +101,16 @@ Route::middleware(['auth', 'account.active'])->group(function () {
             Route::get('/{shiftTemplate}/modifier', 'edit')->name('edit');
             Route::put('/{shiftTemplate}', 'update')->name('update');
         });
+
+        Route::prefix('rapports')->name('reports.')->controller(ReportController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/pdf', 'pdf')->name('pdf');
+            Route::get('/excel', 'excel')->name('excel');
+            Route::get('/imprimer', 'print')->name('print');
+        });
+
+        Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
+        Route::get('/audit/donnees', [AuditController::class, 'data'])->name('audit.data');
 
         Route::prefix('parametres')->name('settings.')->group(function () {
             Route::get('/', [SettingController::class, 'edit'])->name('edit');

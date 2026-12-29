@@ -8,8 +8,8 @@
 | 2. Référentiels | Terminée |
 | 3. Planning | Terminée |
 | 4. Règles métier | Terminée |
-| 5. Exports et impression | À faire |
-| 6. Tableau de bord et audit | À faire |
+| 5. Exports et impression | Terminée |
+| 6. Tableau de bord et audit | Terminée |
 | 7. Import | À faire |
 | 8. Recette | À faire |
 
@@ -69,10 +69,19 @@
 - Une copie garde l'heure locale (08:00 reste 08:00) même si l'heure change entre les deux dates.
 - Entreprise désactivée : tout le planning est en lecture seule, annulation comprise.
 
-## Écarts temporaires avec le cahier
+## Phases 5 et 6 : ce qui est fait
 
-- Le propriétaire arrive sur le choix de l'entreprise : la vue consolidée est en phase 6.
-- Le tableau de bord n'affiche que l'entreprise active et le rôle : les indicateurs sont en phase 6.
+- Rapport semaine ou mois pour l'entreprise, un site ou un employé ; mêmes chiffres à l'écran, en PDF, en Excel et à l'impression.
+- Textes écrits comme du texte dans Excel (apostrophe devant `=`, `+`, `-`, `@`) ; chaque export est dans l'audit.
+- Tableau de bord par semaine : indicateurs, heures par jour, à traiter, planning du jour, « Pour démarrer ».
+- Vue consolidée du propriétaire (choix de l'entreprise et tableau de bord), lue entreprise par entreprise.
+- Journal d'audit en lecture seule, table traitée par le serveur, libellés en français.
+
+## Décisions prises pendant les phases 5 et 6
+
+- Le PDF d'un employé est en hauteur, les autres en paysage. Le commentaire d'une affectation n'est que dans Excel.
+- L'indicateur « Conflits et dépassements » additionne les affectations en conflit et les employés au-dessus d'un quota ; les alertes de temps de travail sont listées à part.
+- Les actions sur l'entreprise elle-même (création, renommage) ne sont visibles que du propriétaire.
 
 ## À faire plus tard
 

@@ -37,7 +37,7 @@
                     @endif
                 </div>
                 <div class="rh-row">
-                    <span class="rh-meta rh-only-large">{{ auth()->user()->name }}</span>
+                    <span class="rh-meta rh-only-large">{{ auth()->user()->name }}{{ $roleLabel ? ', '.$roleLabel : '' }}</span>
                     <span class="rh-avatar" aria-hidden="true">{{ $initials }}</span>
                 </div>
             </header>

@@ -26,4 +26,14 @@ final class Format
     {
         return intdiv($minutes, 60)."\u{00A0}h\u{00A0}".str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT);
     }
+
+    /** Écart signé, « +7 h » ou « −5 h ». */
+    public static function difference(int $minutes): string
+    {
+        return match (true) {
+            $minutes > 0 => '+'.self::hours($minutes),
+            $minutes < 0 => "\u{2212}".self::hours(-$minutes),
+            default => self::hours(0),
+        };
+    }
 }
