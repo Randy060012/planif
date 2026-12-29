@@ -45,7 +45,7 @@
             </div>
             <aside class="rh-c4 rh-stack">
                 <section class="rh-card rh-box">
-                    <div class="rh-head"><h2 class="rh-section">Utilisateurs</h2><x-link-button :href="route('settings.users.create')" icon="plus">Inviter</x-link-button></div>
+                    <div class="rh-head"><h2 class="rh-section">Utilisateurs</h2><x-link-button :href="route('settings.users.create')" icon="plus" data-modal>Inviter</x-link-button></div>
                     <ul class="rh-list">
                         @foreach ($users as $user)
                             <li><b>{{ $user->name }}</b><span class="rh-meta">{{ $user->pivot->role->label() }}{{ $user->is_active ? '' : ' · désactivé' }}</span></li>

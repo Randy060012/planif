@@ -5,12 +5,12 @@
 @section('content')
     <x-head title="Types de contrat" subtitle="Les quotas s’appliquent à chaque employé, sauf quota personnalisé.">
         @can('create', App\Models\ContractType::class)
-            <x-link-button :href="route('contract-types.create')" kind="primary" icon="plus">Ajouter un type</x-link-button>
+            <x-link-button :href="route('contract-types.create')" kind="primary" icon="plus" data-modal>Ajouter un type</x-link-button>
         @endcan
     </x-head>
     <div class="rh-cols">
         <div class="rh-card rh-fill rh-c7">
-            <table class="rh-table" data-table data-recherche="Type de contrat">
+            <table class="rh-table" data-table data-memoire="contrats-{{ app(App\Services\BusinessContext::class)->id() }}" data-recherche="Type de contrat">
                 <thead><tr><th scope="col">Nom</th><th scope="col" class="is-num">Par semaine</th><th scope="col" class="is-num">Par mois</th><th scope="col" data-filter="Statut">Statut</th><th scope="col" data-orderable="false" class="is-num"><span class="rh-sr">Actions</span></th></tr></thead>
                 <tbody>
                     @foreach ($contractTypes as $contractType)
@@ -19,7 +19,7 @@
                             <td data-label="Par semaine" class="is-num" data-order="{{ $contractType->weekly_hours }}">{{ App\Support\Format::number($contractType->weekly_hours) }} h</td>
                             <td data-label="Par mois" class="is-num" data-order="{{ $contractType->monthly_hours }}">{{ App\Support\Format::number($contractType->monthly_hours) }} h</td>
                             <td data-label="Statut" data-search="{{ $contractType->is_active ? 'Actif' : 'Inactif' }}"><x-active-badge :active="$contractType->is_active" /></td>
-                            <td class="is-num">@can('update', $contractType)<a class="rh-link" href="{{ route('contract-types.edit', $contractType) }}">Modifier<span class="rh-sr"> {{ $contractType->name }}</span></a>@endcan</td>
+                            <td class="is-num">@can('update', $contractType)<a class="rh-link" data-modal href="{{ route('contract-types.edit', $contractType) }}">Modifier<span class="rh-sr"> {{ $contractType->name }}</span></a>@endcan</td>
                         </tr>
                     @endforeach
                 </tbody>

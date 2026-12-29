@@ -5,7 +5,7 @@
 @section('content')
     <x-head title="Utilisateurs" subtitle="Équipe de l’entreprise active">
         <x-link-button :href="route('settings.edit')">Paramètres</x-link-button>
-        <x-link-button :href="route('settings.users.create')" kind="primary" icon="plus">Inviter</x-link-button>
+        <x-link-button :href="route('settings.users.create')" kind="primary" icon="plus" data-modal>Inviter</x-link-button>
     </x-head>
     @if ($invitations->isNotEmpty())
         <section class="rh-card rh-box">
@@ -25,7 +25,7 @@
         </section>
     @endif
     <div class="rh-card rh-fill">
-        <table class="rh-table" data-table data-recherche="Nom ou e-mail">
+        <table class="rh-table" data-table data-memoire="utilisateurs-{{ app(App\Services\BusinessContext::class)->id() }}" data-recherche="Nom ou e-mail">
             <thead><tr><th scope="col">Nom</th><th scope="col">E-mail</th><th scope="col" data-filter="Rôle">Rôle</th><th scope="col" data-filter="Statut">Statut</th><th scope="col" data-orderable="false" class="is-num"><span class="rh-sr">Actions</span></th></tr></thead>
             <tbody>
                 @foreach ($users as $user)

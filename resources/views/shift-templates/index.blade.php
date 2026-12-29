@@ -10,7 +10,7 @@
 @section('content')
     <x-head title="Modèles de créneaux" subtitle="Appliqués en un clic depuis le planning.">
         @can('create', App\Models\ShiftTemplate::class)
-            <x-link-button :href="route('shift-templates.create')" kind="primary" icon="plus">Ajouter un modèle</x-link-button>
+            <x-link-button :href="route('shift-templates.create')" kind="primary" icon="plus" data-modal>Ajouter un modèle</x-link-button>
         @endcan
     </x-head>
     @if ($shiftTemplates->where('is_active', true)->isNotEmpty())
@@ -34,7 +34,7 @@
         </section>
     @endif
     <div class="rh-card rh-fill">
-        <table class="rh-table" data-table data-recherche="Nom du modèle">
+        <table class="rh-table" data-table data-memoire="modeles-{{ app(App\Services\BusinessContext::class)->id() }}" data-recherche="Nom du modèle">
             <thead><tr><th scope="col">Nom</th><th scope="col">Début</th><th scope="col">Fin</th><th scope="col" class="is-num">Pause</th><th scope="col" class="is-num">Durée</th><th scope="col" data-filter="Statut">Statut</th><th scope="col" data-orderable="false" class="is-num"><span class="rh-sr">Actions</span></th></tr></thead>
             <tbody>
                 @foreach ($shiftTemplates as $shiftTemplate)
@@ -49,7 +49,7 @@
                         <td data-label="Pause" class="is-num" data-order="{{ $shiftTemplate->break_minutes }}">{{ $shiftTemplate->break_minutes }} min</td>
                         <td data-label="Durée" class="is-num" data-order="{{ $span - $shiftTemplate->break_minutes }}">{{ Format::duration($span - $shiftTemplate->break_minutes) }}</td>
                         <td data-label="Statut" data-search="{{ $shiftTemplate->is_active ? 'Actif' : 'Inactif' }}"><x-active-badge :active="$shiftTemplate->is_active" /></td>
-                        <td class="is-num">@can('update', $shiftTemplate)<a class="rh-link" href="{{ route('shift-templates.edit', $shiftTemplate) }}">Modifier<span class="rh-sr"> {{ $shiftTemplate->name }}</span></a>@endcan</td>
+                        <td class="is-num">@can('update', $shiftTemplate)<a class="rh-link" data-modal href="{{ route('shift-templates.edit', $shiftTemplate) }}">Modifier<span class="rh-sr"> {{ $shiftTemplate->name }}</span></a>@endcan</td>
                     </tr>
                 @endforeach
             </tbody>

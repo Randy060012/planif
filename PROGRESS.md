@@ -106,6 +106,10 @@
 - Tâches planifiées : file d'attente, sauvegarde, purge des imports.
 - Mise en production, sauvegarde et restauration décrites dans le README.
 
+## Après la phase 8
+
+- Formulaires courts (contrat, modèle de créneau, invitation) dans une fenêtre, demandé par Randy : un lien `data-modal` ouvre la page du formulaire, qui reste utilisable seule. Plein écran sur téléphone. Le modèle a cinq champs mais suit la même règle ; les formulaires plus longs restent en pleine page.
+
 ## Questions ouvertes
 
 - Quota mensuel : 22 jours de Matin font 154 h, au-dessus des 151,67 h du contrat. Un mois long normal s'affichera en dépassement.
