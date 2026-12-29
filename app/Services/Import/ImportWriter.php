@@ -171,9 +171,10 @@ class ImportWriter
                         $this->progress->set($import, $index, count($rows));
                     }
                 }
-
-                Site::where('import_id', $import->id)->whereDoesntHave('employees')->whereDoesntHave('shifts')->get()->each->delete();
             });
+
+            // Comme leur création, la suppression des sites est au journal.
+            Site::where('import_id', $import->id)->whereDoesntHave('employees')->whereDoesntHave('shifts')->get()->each->delete();
 
             $import->forceFill([
                 'status' => ImportStatus::Cancelled,

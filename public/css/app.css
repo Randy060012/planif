@@ -98,3 +98,4 @@ a.rh-add { display: grid; place-items: center; text-decoration: none; }
 .app-inline-form label { font-weight: 600; }
 .app-inline-form .rh-input { width: auto; min-width: 180px; }
 div.rh-count { cursor: default; }
+@media (max-width: 640px) { .rh-table td.app-wrap, .app-wrap { min-width: 0; } .rh-table td.app-wrap::before { flex: 0 0 auto; } }
