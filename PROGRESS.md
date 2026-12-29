@@ -4,8 +4,8 @@
 
 | Phase | Statut |
 | --- | --- |
-| 1. Socle | Terminée, en attente de validation |
-| 2. Référentiels | À faire |
+| 1. Socle | Terminée |
+| 2. Référentiels | Terminée |
 | 3. Planning | À faire |
 | 4. Règles métier | À faire |
 | 5. Exports et impression | À faire |
@@ -34,15 +34,31 @@
 - Troisième compte de démonstration, rattaché aux deux entreprises, pour essayer le changement d'entreprise.
 - `WorkingTimeCalculator::minutes()` et l'écriture du journal d'audit existent déjà, car les données de démonstration et la création d'entreprise en ont besoin.
 
+## Phase 2 : ce qui est fait
+
+- Mise en page complète : menu latéral par rôle, sélecteur d'entreprise, composants Blade, tables interactives.
+- Entreprises, sites, types de contrat, modèles de créneaux et employés : liste, création, modification, désactivation. Aucune suppression.
+- Comptes : invitation, acceptation, mot de passe oublié, lien généré par un responsable, rôles, désactivation, retrait.
+- Paramètres de l'entreprise, avec la valeur de départ rappelée sous chaque règle.
+- Audit écrit à chaque création, modification et désactivation.
+- Téléphones masqués dans les journaux d'erreurs.
+
+## Décisions prises pendant la phase 2
+
+- `maatwebsite/excel` en version 3.1 : la version 4 exige PHP 8.3.
+- Réglage ajouté : `phone_strip_leading_zero` (retirer ou garder le 0 d'un numéro local). L'usage dépend du pays, et aucun pays n'est supposé.
+- Une personne invitée n'est rattachée à l'entreprise qu'au moment où elle accepte. Accepter un lien rend inutilisables ses autres invitations : l'autre entreprise la réinvite, elle est alors rattachée directement.
+- Durée du lien « mot de passe oublié » : la plus courte des entreprises de la personne.
+- Le changement de son propre rôle est refusé, pour qu'un administrateur ne se bloque pas lui-même.
+- CSP : seuls les attributs `style` sont permis en ligne (hauteur des barres et jauges). Aucun script en ligne.
+
 ## Écarts temporaires avec le cahier
 
 - Le propriétaire arrive sur le choix de l'entreprise : la vue consolidée est en phase 6.
 - Le tableau de bord n'affiche que l'entreprise active et le rôle : les indicateurs sont en phase 6.
-- Pas de lien « Mot de passe oublié » ni de menu latéral : phase 2.
 
 ## À faire plus tard
 
-- Phase 2 : masquer les téléphones dans les journaux d'erreurs, dès que l'application en enregistre (une erreur SQL peut contenir les valeurs envoyées).
 - Phase 7 : `import_rows.employee_id` est en `restrict` ; l'annulation d'un import doit vider ce lien avant de supprimer l'employé.
 
 ## Questions ouvertes

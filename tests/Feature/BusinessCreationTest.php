@@ -34,7 +34,8 @@ class BusinessCreationTest extends TestCase
         });
 
         $log = AuditLog::sole();
-        $this->assertSame('business.created', $log->action);
+        $this->assertSame('created', $log->action);
+        $this->assertSame('businesses', $log->entity_type);
         $this->assertNull($log->business_id);
         $this->assertSame($business->id, $log->entity_id);
     }

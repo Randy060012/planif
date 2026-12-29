@@ -1,0 +1,60 @@
+/* Planning RH : tables interactives, au-dessus de DataTables 3 (MIT, sans jQuery).
+   <table class="rh-table" data-table> ; <th data-filter="Site"> ajoute un filtre ;
+   <th data-orderable="false"> retire le tri ; <td data-order="42" data-search="Dépassement"> fixe la valeur.
+   <table data-url="/employes/donnees"> confie recherche, tri et pagination au serveur. */
+(() => {
+  const langue = {
+    search: 'Rechercher', searchPlaceholder: 'Rechercher', lengthMenu: '_MENU_ par page',
+    info: '_START_ à _END_ sur _TOTAL_', infoEmpty: 'Aucun résultat', infoFiltered: '(_MAX_ au total)',
+    zeroRecords: 'Aucun résultat. Modifiez la recherche ou les filtres.', emptyTable: 'Aucune donnée pour le moment.',
+    loadingRecords: 'Chargement…', processing: 'Chargement…', thousands: ' ', decimal: ',',
+    lengthLabels: { '-1': 'Tout' },
+    paginate: { first: '«', previous: '‹', next: '›', last: '»' },
+    aria: { orderable: ' : trier', orderableReverse: ' : inverser le tri', orderableRemove: ' : retirer le tri',
+      paginate: { first: 'Première page', previous: 'Page précédente', next: 'Page suivante', last: 'Dernière page', number: 'Page ' } }
+  };
+  const valeur = td => (td.dataset.search ?? td.textContent).trim();
+  const liste = (nom, valeurs, change) => {
+    const s = document.createElement('select');
+    s.className = 'rh-input'; s.setAttribute('aria-label', 'Filtrer : ' + nom);
+    s.append(new Option(nom + ' : tous', ''), ...valeurs.map(v => new Option(v, v)));
+    s.addEventListener('change', () => { s.classList.toggle('is-active', !!s.value); change(s.value); });
+    return s;
+  };
+  const creer = table => {
+    if (table.dataset.ready) return;
+    table.dataset.ready = '1';
+    const filtres = [...table.tHead.rows[0].cells].map((th, i) => [th.dataset.filter, i]).filter(f => f[0]);
+    const url = table.dataset.url;
+    return new DataTable(table, {
+      autoWidth: false, order: [], pageLength: +(table.dataset.page || 10), lengthMenu: url ? [10, 25, 50] : [10, 25, 50, -1],
+      language: { ...langue, searchPlaceholder: table.dataset.recherche || langue.searchPlaceholder },
+      layout: { topStart: 'search', topEnd: 'pageLength', bottomStart: 'info', bottomEnd: { paging: { firstLast: false } } },
+      ...(url ? {
+        serverSide: true, processing: true, ajax: url,
+        // le serveur renvoie des cellules déjà échappées ; l'en-tête fixe leur format
+        createdRow: (ligne, donnees, index, cellules) => cellules.forEach((td, i) => {
+          const th = table.tHead.rows[0].cells[i];
+          td.classList.toggle('is-num', th.classList.contains('is-num'));
+          td.dataset.label = th.dataset.label ?? th.textContent.trim();
+        })
+      } : {}),
+      // les lignes se partagent la hauteur seulement quand la page est pleine
+      drawCallback() { const p = this.api().page.info(); table.classList.toggle('is-full', p.end - p.start >= Math.min(p.length < 0 ? p.recordsTotal : p.length, p.recordsTotal)); },
+      initComplete() {
+        const api = this.api(), barre = document.createElement('div');
+        barre.className = 'rh-filters';
+        for (const [nom, i] of filtres) {
+          const col = api.column(i);
+          const v = th => th.dataset.values ? th.dataset.values.split('|') : [...new Set(col.nodes().toArray().map(valeur))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr'));
+          barre.append(liste(nom, v(col.header()), x => col.search(x, { exact: !!x }).draw()));
+        }
+        if (table.matches('.rh-week')) barre.append(liste('Statut', ['Validée', 'Brouillon'], x => { table.dataset.statut = x; }));
+        api.table().container().querySelector('.dt-search')?.after(barre);
+      }
+    });
+  };
+  window.PlanningRH = { tables: (racine = document) => [...racine.querySelectorAll('table[data-table]')].map(creer) };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => window.PlanningRH.tables());
+  else window.PlanningRH.tables();
+})();

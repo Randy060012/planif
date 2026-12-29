@@ -97,7 +97,8 @@ return [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
-            'throttle' => 60,
+            // Limite gérée par PasswordResetService : 5 demandes par heure et par adresse.
+            'throttle' => 0,
         ],
     ],
 

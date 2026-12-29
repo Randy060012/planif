@@ -29,4 +29,15 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'string', 'max:255'],
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Saisissez votre adresse e-mail.',
+            'password.required' => 'Saisissez votre mot de passe.',
+        ];
+    }
 }

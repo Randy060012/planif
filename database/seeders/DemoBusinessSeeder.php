@@ -8,8 +8,10 @@ use App\Models\Business;
 use App\Models\Employee;
 use App\Models\Shift;
 use App\Models\User;
+use App\Services\AuditLogService;
 use App\Services\BusinessContext;
 use App\Services\Businesses\BusinessService;
+use App\Services\SettingsRepository;
 use App\Services\WorkingTimeCalculator;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
@@ -44,6 +46,7 @@ class DemoBusinessSeeder extends Seeder
         [
             'business' => ['name' => 'Hôtel Exemple', 'code' => 'DEMO-HOTEL', 'sector' => 'Hôtellerie', 'timezone' => 'Europe/Paris'],
             'phone_prefix' => '+33',
+            'strip_zero' => true,
             'admin' => ['Camille Admin', 'admin.hotel@example.com'],
             'shared_role' => Role::Grh,
             'sites' => [['Site Nord', 'NORD'], ['Site Sud', 'SUD'], ['Site Centre', 'CENTRE']],
@@ -52,6 +55,8 @@ class DemoBusinessSeeder extends Seeder
         [
             'business' => ['name' => 'Sécurité Exemple', 'code' => 'DEMO-SECU', 'sector' => 'Sécurité', 'timezone' => 'Africa/Abidjan'],
             'phone_prefix' => '+225',
+            // En Côte d'Ivoire, le 0 fait partie du numéro international.
+            'strip_zero' => false,
             'admin' => ['Dominique Admin', 'admin.securite@example.com'],
             'shared_role' => Role::Planificateur,
             'sites' => [['Entrepôt Est', 'EST'], ['Tour Ouest', 'OUEST']],
@@ -85,9 +90,10 @@ class DemoBusinessSeeder extends Seeder
                 $business->users()->attach($admin, ['role' => Role::Admin]);
                 $business->users()->attach($shared, ['role' => $demo['shared_role']]);
 
-                $context->runAs($business, function () use ($business, $demo, $admin, $calculator): void {
+                app(AuditLogService::class)->muted(fn () => $context->runAs($business, function () use ($business, $demo, $admin, $calculator): void {
+                    app(SettingsRepository::class)->set('phone_strip_leading_zero', $demo['strip_zero']);
                     $this->shifts($business, $this->employees($business, $demo), $admin, $calculator);
-                });
+                }));
             });
         }
     }

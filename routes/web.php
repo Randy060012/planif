@@ -2,7 +2,15 @@
 
 use App\Http\Controllers\ActiveBusinessController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\ContractTypeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\ShiftTemplateController;
+use App\Http\Controllers\SiteController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/tableau-de-bord');
@@ -10,6 +18,14 @@ Route::redirect('/', '/tableau-de-bord');
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [AuthController::class, 'create'])->name('login');
     Route::post('/connexion', [AuthController::class, 'store'])->name('login.store');
+    Route::get('/mot-de-passe-oublie', [PasswordController::class, 'request'])->name('password.request');
+    Route::post('/mot-de-passe-oublie', [PasswordController::class, 'email'])->name('password.email');
+});
+
+// Accessible même connecté : un responsable peut tester le lien qu'il transmet.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('/mot-de-passe/definir/{token}', [PasswordController::class, 'edit'])->name('password.define');
+    Route::post('/mot-de-passe/definir/{token}', [PasswordController::class, 'update'])->name('password.update');
 });
 
 Route::middleware(['auth', 'account.active'])->group(function () {
@@ -17,8 +33,69 @@ Route::middleware(['auth', 'account.active'])->group(function () {
     Route::get('/choix-entreprise', [ActiveBusinessController::class, 'create'])->name('business.choose');
     Route::post('/choix-entreprise', [ActiveBusinessController::class, 'store'])->name('business.activate');
 
+    // Propriétaire : aucune entreprise active n'est nécessaire.
+    Route::prefix('entreprises')->name('businesses.')->controller(BusinessController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/creer', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{business}/modifier', 'edit')->name('edit');
+        Route::put('/{business}', 'update')->name('update');
+    });
+
     // Toute page qui lit ou écrit des données d'une entreprise va dans ce groupe.
     Route::middleware('business')->group(function () {
         Route::get('/tableau-de-bord', DashboardController::class)->name('dashboard');
+
+        Route::prefix('sites')->name('sites.')->controller(SiteController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/creer', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{site}', 'show')->name('show');
+            Route::get('/{site}/modifier', 'edit')->name('edit');
+            Route::put('/{site}', 'update')->name('update');
+        });
+
+        Route::prefix('employes')->name('employees.')->controller(EmployeeController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/donnees', 'data')->name('data');
+            Route::get('/creer', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{employee}', 'show')->name('show');
+            Route::get('/{employee}/modifier', 'edit')->name('edit');
+            Route::put('/{employee}', 'update')->name('update');
+        });
+
+        Route::prefix('contrats')->name('contract-types.')->controller(ContractTypeController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/creer', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{contractType}/modifier', 'edit')->name('edit');
+            Route::put('/{contractType}', 'update')->name('update');
+        });
+
+        Route::prefix('modeles-creneaux')->name('shift-templates.')->controller(ShiftTemplateController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/creer', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{shiftTemplate}/modifier', 'edit')->name('edit');
+            Route::put('/{shiftTemplate}', 'update')->name('update');
+        });
+
+        Route::prefix('parametres')->name('settings.')->group(function () {
+            Route::get('/', [SettingController::class, 'edit'])->name('edit');
+            Route::put('/', [SettingController::class, 'update'])->name('update');
+
+            Route::prefix('utilisateurs')->name('users.')->controller(UserController::class)->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/inviter', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::post('/invitations/{invitation}/renvoyer', 'resend')->name('resend');
+                Route::delete('/invitations/{invitation}', 'revoke')->name('revoke');
+                Route::put('/{member}/role', 'updateRole')->name('role');
+                Route::put('/{member}/statut', 'updateStatus')->name('status');
+                Route::post('/{member}/lien', 'resetLink')->name('reset-link');
+                Route::delete('/{member}', 'detach')->name('detach');
+            });
+        });
     });
 });

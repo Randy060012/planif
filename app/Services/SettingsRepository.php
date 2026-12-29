@@ -49,10 +49,12 @@ class SettingsRepository
     {
         $this->assertKnown($key);
 
-        $this->context->business()->settings()->updateOrCreate(
-            ['key' => $key],
-            ['value' => $this->serialize($value), 'updated_by' => $by?->getKey()],
-        );
+        $setting = $this->context->business()->settings()->firstOrNew(['key' => $key]);
+        $serialized = is_bool(config("planning.settings.{$key}")) ? $this->serialize((bool) $value) : $this->serialize($value);
+
+        if (! $setting->exists || $setting->value !== $serialized) {
+            $setting->fill(['value' => $serialized, 'updated_by' => $by?->getKey()])->save();
+        }
     }
 
     /**

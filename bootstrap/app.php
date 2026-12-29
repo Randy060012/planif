@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        // Menu déplié ou replié : simple préférence d'affichage, écrite par app.js.
+        $middleware->encryptCookies(except: ['menu']);
         $middleware->alias(['account.active' => EnsureAccountIsActive::class]);
         $middleware->group('business', [SetCurrentBusiness::class, VerifyFormBusiness::class]);
 

@@ -23,6 +23,8 @@ return [
         'travel_min_minutes' => 0,
         'break_threshold_hours' => 6,
         'min_break_minutes' => 20,
+        // Vrai si le 0 initial d'un numéro local disparaît au format international.
+        'phone_strip_leading_zero' => true,
         'matricule_format' => 'EMP-0001',
         'import_max_size_mb' => 5,
         'import_max_rows' => 2000,

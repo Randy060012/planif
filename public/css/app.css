@@ -1,8 +1,44 @@
 /* Compléments de l'application, chargés après planning-rh.css (design system). */
-.app-page { display: flex; flex-direction: column; min-height: 100vh; }
-.app-switch { text-decoration: none; }
+.app-switch, .app-static { text-decoration: none; }
+.app-static { cursor: default; }
 .app-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); }
 .app-choice { min-height: 136px; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .app-choice:hover, .app-choice[aria-current] { box-shadow: 0 0 0 2px var(--nav-active); }
+.app-choice dl, .app-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: var(--space-2); width: 100%; margin: 0; }
+.app-choice dd, .app-facts dd { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .app-error { display: grid; place-items: center; min-height: 100vh; padding: var(--space-6); }
 .app-error .rh-box { width: 100%; }
+.app-skip:focus { width: auto; height: auto; clip-path: none; z-index: 30; padding: var(--space-3); background: var(--surface); }
+
+/* Menu : bouton de déconnexion au même format que les liens */
+.rh-nav a:last-of-type { margin-top: 0; }
+.app-logout { margin-top: auto; }
+.app-logout button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 0 13px; border: 0; border-radius: var(--radius); background: none; color: inherit; font: 500 14px/20px var(--font-sans); cursor: pointer; }
+.app-logout button:hover { background: var(--nav-active); }
+.rh-nav--rail .app-logout span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rh-nav:not(.rh-nav--rail) .app-nav-toggle svg { transform: rotate(180deg); }
+.rh-shell > div { position: relative; }
+
+.app-dropdown { position: relative; }
+.app-dropdown summary { list-style: none; }
+.app-dropdown summary::-webkit-details-marker { display: none; }
+.app-dropdown[open] .rh-menu { position: absolute; z-index: 20; top: 100%; left: 0; max-height: 70vh; overflow-y: auto; border: 1px solid var(--border); }
+
+.app-toasts { position: fixed; z-index: 30; top: 16px; right: 16px; max-width: calc(100vw - 32px); }
+.app-toasts:empty { display: none; }
+.app-link-row { margin-top: var(--space-2); flex-wrap: nowrap; }
+.app-form { display: flex; flex-direction: column; flex: 1 0 auto; gap: var(--space-4); }
+.app-form > .rh-cols, .app-form > .rh-card:not(.rh-actions) { flex: 1 0 auto; }
+.app-dialog { border: 0; border-radius: var(--radius-lg); }
+.app-dialog::backdrop { background: rgba(18, 35, 63, 0.5); }
+.app-inline { display: inline; }
+.app-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
+.app-grow { flex: 1; min-width: 0; }
+.app-stack { display: grid; gap: var(--space-2); }
+.app-pad { padding: var(--space-4) var(--space-6); }
+.app-spaced { margin-top: var(--space-4); }
+.app-center { justify-self: center; }
+.rh-main { padding-bottom: var(--space-6); }
+.app-guest-form { display: grid; gap: var(--space-6); }
+.rh-login__form a.rh-link { text-decoration: none; }
+@media(max-width:640px){.rh-hours__line b{font-size:0;padding:0}}

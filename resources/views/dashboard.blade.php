@@ -2,16 +2,6 @@
 
 @section('title', 'Tableau de bord')
 
-@section('business')
-    @if ($canSwitch)
-        <a class="rh-switch app-switch" href="{{ route('business.choose') }}" aria-label="Entreprise active : {{ $business->name }}. Changer d’entreprise">
-            <x-icon name="building-2" />{{ $business->name }}<x-icon name="chevron-down" />
-        </a>
-    @else
-        <strong>{{ $business->name }}</strong>
-    @endif
-@endsection
-
 @section('content')
     <div class="rh-head">
         <div>

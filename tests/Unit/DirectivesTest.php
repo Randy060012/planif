@@ -24,7 +24,7 @@ class DirectivesTest extends TestCase
             'Eloquent uniquement (seeders)' => ['database/seeders', '/DB::(table|raw|select|statement|insert|update|delete)\(/', []],
             'seul SQL permis : le CHECK de shifts' => ['database/migrations', '/DB::/', ['create_shifts_table.php']],
             'aucun $guarded vide' => ['app/Models', '/\$guarded\s*=\s*\[\s*\]/', []],
-            'Blade échappé, sans script ni style en ligne' => ['resources/views', '/\{!!|@vite|<script(?![^>]*\ssrc=)|\son\w+=|\sstyle=/', []],
+            'Blade échappé, sans script en ligne' => ['resources/views', '/\{!!|@vite|<script(?![^>]*\ssrc=)|\son\w+=/', []],
         ];
     }
 

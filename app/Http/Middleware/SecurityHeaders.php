@@ -8,7 +8,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SecurityHeaders
 {
-    private const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+    // `style-src-attr` : hauteurs et largeurs des graphiques, toujours des nombres calculés par le serveur.
+    private const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; "
         ."font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
     public function handle(Request $request, Closure $next): Response

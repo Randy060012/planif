@@ -28,4 +28,14 @@ class UserPolicy
             && $this->context->allows($user, 'users.manage')
             && $this->context->roleOf($target) !== null;
     }
+
+    /**
+     * Désactiver un compte ou réinitialiser son mot de passe touche toutes ses
+     * entreprises : un responsable ne le peut que si la personne n'a que la sienne.
+     * Le propriétaire passe par Gate::before.
+     */
+    public function manageAccount(User $user, User $target): bool
+    {
+        return $this->update($user, $target) && $target->businesses()->count() === 1;
+    }
 }
