@@ -114,4 +114,12 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    | Durée minimale d'une tentative de connexion refusée, en microsecondes.
+    | Elle dépasse le temps de hachage pour qu'une adresse inconnue et un
+    | mauvais mot de passe répondent dans le même délai.
+    */
+
+    'timebox_duration' => (int) env('AUTH_TIMEBOX_MICROSECONDS', 500000),
+
 ];

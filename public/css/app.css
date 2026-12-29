@@ -1,0 +1,8 @@
+/* Compléments de l'application, chargés après planning-rh.css (design system). */
+.app-page { display: flex; flex-direction: column; min-height: 100vh; }
+.app-switch { text-decoration: none; }
+.app-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); }
+.app-choice { min-height: 136px; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.app-choice:hover, .app-choice[aria-current] { box-shadow: 0 0 0 2px var(--nav-active); }
+.app-error { display: grid; place-items: center; min-height: 100vh; padding: var(--space-6); }
+.app-error .rh-box { width: 100%; }
