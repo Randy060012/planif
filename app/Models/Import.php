@@ -46,4 +46,10 @@ class Import extends Model
     {
         return $this->hasMany(ImportRow::class);
     }
+
+    /** Import ou annulation en attente dans la file. */
+    public function isQueued(): bool
+    {
+        return isset($this->mapping['queued']);
+    }
 }

@@ -66,4 +66,35 @@ return [
         'demo_password' => env('DEMO_PASSWORD'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Import des employés
+    |--------------------------------------------------------------------------
+    */
+
+    'import' => [
+        // Au-delà, l'import et son annulation passent par la file d'attente.
+        'queue_above_rows' => 500,
+        'max_columns' => 60,
+        // Un .xlsx est une archive : taille totale acceptée une fois décompressé.
+        'max_unpacked_mb' => 150,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Sauvegarde quotidienne de la base
+    |--------------------------------------------------------------------------
+    |
+    | `copy_path` : dossier monté depuis une autre machine. Sans lui, une panne
+    | du serveur emporte aussi les sauvegardes.
+    |
+    */
+
+    'backup' => [
+        'path' => env('BACKUP_PATH') ?: storage_path('app/backups'),
+        'copy_path' => env('BACKUP_COPY_PATH'),
+        'keep_days' => 14,
+        'mysqldump' => env('MYSQLDUMP_PATH') ?: 'mysqldump',
+    ],
+
 ];

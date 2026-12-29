@@ -7,6 +7,7 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\ContractTypeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PlanningController;
 use App\Http\Controllers\ReportController;
@@ -100,6 +101,27 @@ Route::middleware(['auth', 'account.active'])->group(function () {
             Route::post('/', 'store')->name('store');
             Route::get('/{shiftTemplate}/modifier', 'edit')->name('edit');
             Route::put('/{shiftTemplate}', 'update')->name('update');
+        });
+
+        Route::prefix('imports')->name('imports.')->controller(ImportController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/creer', 'create')->name('create');
+            Route::get('/modele', 'template')->name('template');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{import}', 'show')->name('show');
+            Route::get('/{import}/progress', 'progress')->name('progress');
+            Route::put('/{import}/feuille', 'sheet')->name('sheet');
+            Route::get('/{import}/colonnes', 'columns')->name('columns');
+            Route::put('/{import}/colonnes', 'updateColumns')->name('columns.update');
+            Route::get('/{import}/valeurs', 'values')->name('values');
+            Route::put('/{import}/valeurs', 'updateValues')->name('values.update');
+            Route::get('/{import}/apercu', 'preview')->name('preview');
+            Route::get('/{import}/donnees', 'data')->name('data');
+            Route::get('/{import}/erreurs', 'errors')->name('errors');
+            Route::put('/{import}/doublons', 'policy')->name('policy');
+            Route::get('/{import}/confirmation', 'confirm')->name('confirm');
+            Route::post('/{import}/confirmation', 'start')->name('start');
+            Route::post('/{import}/annuler', 'undo')->name('undo');
         });
 
         Route::prefix('rapports')->name('reports.')->controller(ReportController::class)->group(function () {

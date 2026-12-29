@@ -10,8 +10,8 @@
 | 4. Règles métier | Terminée |
 | 5. Exports et impression | Terminée |
 | 6. Tableau de bord et audit | Terminée |
-| 7. Import | À faire |
-| 8. Recette | À faire |
+| 7. Import | Terminée |
+| 8. Recette | Terminée |
 
 ## Phase 1 : ce qui est fait
 
@@ -83,9 +83,28 @@
 - L'indicateur « Conflits et dépassements » additionne les affectations en conflit et les employés au-dessus d'un quota ; les alertes de temps de travail sont listées à part.
 - Les actions sur l'entreprise elle-même (création, renommage) ne sont visibles que du propriétaire.
 
-## À faire plus tard
+## Phase 7 : ce qui est fait
 
-- Phase 7 : `import_rows.employee_id` est en `restrict` ; l'annulation d'un import doit vider ce lien avant de supprimer l'employé.
+- Import en cinq étapes (.xlsx et .csv) : dépôt, colonnes, valeurs, aperçu, confirmation. Rien n'est écrit dans les employés avant la confirmation, puis tout ou rien.
+- Correspondance proposée par un dictionnaire, corrigeable, enregistrable sous un nom.
+- Doublons du fichier et de l'entreprise, fichier CSV des erreurs, modèle Excel, historique, annulation, purge.
+- Plus de 500 lignes : file d'attente avec suivi. Un job porte l'entreprise et l'utilisateur, sans session.
+
+## Décisions prises pendant la phase 7
+
+- Le choix « ignorer ou mettre à jour » les employés déjà enregistrés est à la confirmation, comme prévu, et aussi sur l'aperçu, pour voir les compteurs changer.
+- Une mise à jour ne vide jamais une donnée (cellule vide) et ne change pas le matricule.
+- Même nom mais téléphone différent : la ligne est créée, avec un avertissement.
+- La première feuille qui contient des données est proposée ; une page de garde n'arrête pas l'import.
+- Une formule n'est pas calculée : son texte est importé tel quel.
+- L'annulation supprime vraiment les employés et sites créés (seule suppression de l'application). Un employé déjà planifié est conservé.
+- `retry_after` de la file passe à 660 secondes : il doit dépasser la durée maximale d'un import (600).
+
+## Phase 8 : ce qui est fait
+
+- Sauvegarde quotidienne compressée, copie hors du serveur si `BACKUP_COPY_PATH` est renseigné, 14 jours gardés.
+- Tâches planifiées : file d'attente, sauvegarde, purge des imports.
+- Mise en production, sauvegarde et restauration décrites dans le README.
 
 ## Questions ouvertes
 

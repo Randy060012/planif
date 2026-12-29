@@ -44,7 +44,7 @@
         })
       } : {}),
       // les lignes se partagent la hauteur seulement quand la page est pleine
-      drawCallback() { const p = this.api().page.info(); table.classList.toggle('is-full', p.end - p.start >= Math.min(p.length < 0 ? p.recordsTotal : p.length, p.recordsTotal)); },
+      drawCallback() { const p = this.api().page.info(); const n = p.end - p.start; table.classList.toggle('is-full', n >= 6 && n >= Math.min(p.length < 0 ? p.recordsTotal : p.length, p.recordsTotal)); },
       initComplete() {
         const api = this.api(), barre = document.createElement('div'), cle = table.dataset.memoire, memoire = cle ? lire(cle) : {};
         barre.className = 'rh-filters';
@@ -56,6 +56,10 @@
           const s = liste(nom, v, x => { garder(cle, nom, x); (multiple ? col.search(x && '|' + x + '|', { smart: false }) : col.search(x, { exact: !!x })).draw(); });
           barre.append(s);
           choisir(s, th.dataset.initial ?? memoire[nom]);
+          // compteurs cliquables : <button data-table-filter="Résultat" data-value="Erreur" aria-controls="lignes">
+          const boutons = [...document.querySelectorAll(`[data-table-filter="${nom}"][aria-controls="${table.id}"]`)];
+          boutons.forEach(b => b.addEventListener('click', () => { s.value = s.value === b.dataset.value ? '' : b.dataset.value; s.dispatchEvent(new Event('change')); }));
+          s.addEventListener('change', () => boutons.forEach(b => b.setAttribute('aria-pressed', b.dataset.value === s.value)));
         }
         if (table.matches('.rh-week')) {
           const s = liste('Statut', ['Validée', 'Brouillon', 'Annulée'], x => { garder(cle, 'Statut', x); table.dataset.statut = x; });
