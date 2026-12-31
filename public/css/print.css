@@ -1,0 +1,28 @@
+/* PDF (dompdf) et impression : règles simples, noir sur blanc. */
+@page { margin: 10mm; }
+@media print { @page paysage { size: A4 landscape; } @page hauteur { size: A4 portrait; } }
+body { margin: 0; background: #fff; color: #000; font-family: "DejaVu Sans", Figtree, Arial, sans-serif; font-size: 9px; line-height: 1.35; }
+body.landscape { page: paysage; }
+body.portrait { page: hauteur; }
+h1 { margin: 0 0 2px; font-size: 16px; }
+h2 { margin: 10px 0 4px; font-size: 12px; }
+p { margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 3px 5px; border: 1px solid #777; text-align: left; vertical-align: top; }
+th { background: #e6e6e6; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+.num { text-align: right; }
+.grid { table-layout: fixed; }
+.grid .name { width: 15%; }
+.grid td { padding: 3px; }
+.shift + .shift { margin-top: 3px; padding-top: 3px; border-top: 1px dashed #777; }
+.break { page-break-before: always; }
+@media screen {
+  body { padding: 24px; font-size: 13px; }
+  h1 { font-size: 22px; }
+  h2 { margin-top: 24px; font-size: 16px; }
+  .screen-only { float: right; }
+  .screen-only button { min-height: 40px; padding: 0 16px; border: 1px solid #333; border-radius: 12px; background: #fff; font: inherit; cursor: pointer; }
+}
+@media print { .screen-only { display: none; } }

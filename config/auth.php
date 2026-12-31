@@ -97,7 +97,8 @@ return [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
-            'throttle' => 60,
+            // Limite gérée par PasswordResetService : 5 demandes par heure et par adresse.
+            'throttle' => 0,
         ],
     ],
 
@@ -113,5 +114,13 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+    /*
+    | Durée minimale d'une tentative de connexion refusée, en microsecondes.
+    | Elle dépasse le temps de hachage pour qu'une adresse inconnue et un
+    | mauvais mot de passe répondent dans le même délai.
+    */
+
+    'timebox_duration' => (int) env('AUTH_TIMEBOX_MICROSECONDS', 500000),
 
 ];
